@@ -78,25 +78,6 @@ class UserServiceTest {
     }
 
     @Test
-    void findByUsername_UserExists_ReturnsUser() {
-        when(userRepository.findByUsername("testuser")).thenReturn(Optional.of(testUser));
-
-        Optional<User> result = userService.findByUsername("testuser");
-
-        assertTrue(result.isPresent());
-        assertEquals("testuser", result.get().getUsername());
-    }
-
-    @Test
-    void findByUsername_UserNotFound_ReturnsEmpty() {
-        when(userRepository.findByUsername("nonexistent")).thenReturn(Optional.empty());
-
-        Optional<User> result = userService.findByUsername("nonexistent");
-
-        assertTrue(result.isEmpty());
-    }
-
-    @Test
     void registerUser_ValidRequest_ReturnsSavedUser() {
         when(passwordEncoder.encode("password123")).thenReturn("encodedPassword");
         when(userRepository.save(any(User.class))).thenReturn(testUser);

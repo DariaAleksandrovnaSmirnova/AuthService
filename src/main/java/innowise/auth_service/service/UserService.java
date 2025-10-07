@@ -39,10 +39,6 @@ public class UserService implements UserDetailsService {
                 .build();
     }
 
-    public Optional<User> findByUsername(String username) {
-        return userRepository.findByUsername(username);
-    }
-
     public User registerUser(RegistrationUserRequest registrationUserRequest) {
         User user = User.builder()
                 .username(registrationUserRequest.getUsername())

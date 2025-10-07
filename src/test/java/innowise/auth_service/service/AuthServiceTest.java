@@ -112,7 +112,6 @@ class AuthServiceTest {
 
     @Test
     void registerUser_ValidRequest_ReturnsUserResponse() {
-        when(userService.findByUsername("testuser")).thenReturn(Optional.empty());
         when(userService.registerUser(registrationRequest)).thenReturn(testUser);
 
         ResponseEntity<?> response = authService.registerUser(registrationRequest);
@@ -138,20 +137,6 @@ class AuthServiceTest {
         AppError error = (AppError) response.getBody();
         assertEquals(HttpStatus.BAD_REQUEST.value(), error.getStatus());
         assertEquals("Different passwords", error.getMessage());
-    }
-
-    @Test
-    void registerUser_UsernameExists_ReturnsBadRequest() {
-        when(userService.findByUsername("testuser")).thenReturn(Optional.of(testUser));
-
-        ResponseEntity<?> response = authService.registerUser(registrationRequest);
-
-        assertNotNull(response);
-        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
-        assertInstanceOf(AppError.class, response.getBody());
-        AppError error = (AppError) response.getBody();
-        assertEquals(HttpStatus.BAD_REQUEST.value(), error.getStatus());
-        assertTrue(error.getMessage().contains("User with username testuser exists"));
     }
 
     @Test

@@ -28,7 +28,6 @@ public class AuthService {
     private final RefreshTokenService refreshTokenService;
     public final SecurityConstants securityConstants;
 
-
     public ResponseEntity<JwtResponse> loginUser(LoginRequest authRequest) {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
                 authRequest.getUsername(),
@@ -51,12 +50,6 @@ public class AuthService {
                 registrationUserRequest.getConfirmPassword())) {
             return new ResponseEntity<>(
                     new AppError(HttpStatus.BAD_REQUEST.value(), "Different passwords"),
-                    HttpStatus.BAD_REQUEST);
-        }
-        if (userService.findByUsername(registrationUserRequest.getUsername()).isPresent()) {
-            return new ResponseEntity<>(
-                    new AppError(HttpStatus.BAD_REQUEST.value(),
-                    String.format("User with username %s exists", registrationUserRequest.getUsername())),
                     HttpStatus.BAD_REQUEST);
         }
         User user = userService.registerUser(registrationUserRequest);

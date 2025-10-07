@@ -99,22 +99,6 @@ public class AuthControllerIT extends BaseIT {
     }
 
     @Test
-    void registerUser_UsernameExists_ReturnsBadRequest() throws Exception {
-        User existingUser = User.builder()
-                .username("testuser")
-                .email("existing@example.com")
-                .password(passwordEncoder.encode("password123"))
-                .build();
-        userRepository.save(existingUser);
-
-        mockMvc.perform(post("/authorization/registration")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(validRegistrationRequest)))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message").value("User with username testuser exists"));
-    }
-
-    @Test
     void loginUser_ValidCredentials_ReturnsJwtTokens() throws Exception {
         authService.registerUser(validRegistrationRequest);
 
